@@ -4,7 +4,7 @@
   "name": "Notion",
   "version": "1.0.0",
   "minAidesVersion": "0.8.0",
-  "description": "Inspect selected Notion pages and data sources.",
+  "description": "Find Notion blocks and records, create pages and review targeted edits.",
   "license": "MIT",
   "keywords": [
     "Notion",
@@ -14,7 +14,11 @@
     "页面",
     "内容块",
     "数据源",
-    "数据库"
+    "数据库",
+    "to-do",
+    "待办",
+    "追加段落",
+    "编辑属性"
   ],
   "connectors": [
     {

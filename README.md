@@ -34,3 +34,11 @@ Test the verified archive with a compatible isolated host. Keep a working instal
 - Use `blocks` to read nested blocks in page order. Supply optional search text to match plain text within the selected page. Child pages, databases and synced content are excluded. Unknown blocks stay read-only. An incomplete traversal can miss matches.
 - Use `query` to read up to 20 [recent records](https://developers.notion.com/reference/query-a-data-source) per request. Start with titles. To inspect a specific field, copy the property ID, name and type together from `schema`. Filter text by a substring or checkboxes by the strings `true` and `false`. To continue, keep the same criteria and pass the returned next cursor. Clear it after a filter change or expiration.
 - Only `empty` indicates no matching rows. For `partial`, report gaps. For `restricted`, check access. For `unavailable`, check connectivity. For `rateLimited`, wait at least the reported [retry interval](https://developers.notion.com/reference/request-limits). Treat results as a snapshot at the reported time.
+
+## Make a change
+
+Enable only the operations you need. Keep read access for verification. Grant `content.insert` to create a child page, create a source record or [append a block](https://developers.notion.com/reference/patch-block-children). Grant `content.update` for an individual block or property edit. Match these restrictions in the underlying connection. The host limits each change to one destination.
+
+- For a new child page or record, supply a title and the version from `page` or `schema`. Opening a newly created child needs a separate grant.
+- For an append use the current page version and one paragraph or unchecked to-do. For an edit select an editable row and preserve the observed ID, type, version and old value. Preserve the property ID and name as well for a record. Use plain text of 1–2000 UTF-16 units. No clearing, bulk rewrite or deletion is supported.
+- Check the path, IDs, timestamp and proposed change in the review. The host checks before submitting and reads back afterward. This is not atomic. Another edit can land between requests. Reload on conflict, including a renamed field. If a response is lost, check the receipt and Notion directly before any new decision. Never automatically repeat an uncertain write.
