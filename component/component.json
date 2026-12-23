@@ -1,12 +1,26 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "notion",
+  "name": "Notion",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Inspect selected Notion pages and data sources.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "keywords": [
+    "Notion",
+    "blocks",
+    "data source",
+    "database",
+    "页面",
+    "内容块",
+    "数据源",
+    "数据库"
+  ],
+  "connectors": [
+    {
+      "id": "notion",
+      "name": "Notion",
+      "entry": "connector/notion.json"
+    }
   ]
 }
