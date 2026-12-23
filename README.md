@@ -42,3 +42,22 @@ Enable only the operations you need. Keep read access for verification. Grant `c
 - For a new child page or record, supply a title and the version from `page` or `schema`. Opening a newly created child needs a separate grant.
 - For an append use the current page version and one paragraph or unchecked to-do. For an edit select an editable row and preserve the observed ID, type, version and old value. Preserve the property ID and name as well for a record. Use plain text of 1–2000 UTF-16 units. No clearing, bulk rewrite or deletion is supported.
 - Check the path, IDs, timestamp and proposed change in the review. The host checks before submitting and reads back afterward. This is not atomic. Another edit can land between requests. Reload on conflict, including a renamed field. If a response is lost, check the receipt and Notion directly before any new decision. Never automatically repeat an uncertain write.
+
+## Native pages and Chat
+
+Enable the page, Skill or widget in the intended Area. Link each to its corresponding connector binding. Give the page binding `page` and `blocks`, and the data source binding `schema` and `query`. The recent edits widget only needs `query`. Each surface reads from one bound resource and never schedules polling.
+
+- **Notion page** shows nested blocks. Expand a row to see its full ID and timestamp. Editable single-run paragraphs and to-dos have a text editor. Use **Append one block** or **New child page** to review a creation.
+- **Notion data source** shows available properties. Choose the property, enter its exact name and select the matching type. Search for `false` on a completion checkbox to list unfinished items. Expand a matching record to review a change to that one property. Re-query from the same device after 15 minutes, an account change or a server restart.
+- **Recent Notion edits** shows the latest 20 records, binding scope, source, status and query time. Refresh manually. Open the data source to continue.
+- **Chat** can answer “Which items are still open in my selected Notion source?” or “Add an unchecked to-do for the design review to this page.” A row reference is a snapshot of selected fields. Review it before sharing. Never treat a snapshot as permission to fetch or edit the live item.
+
+English is the default. Simplified Chinese is included. Additional languages can supply partial translations under `component/locales/` with the same keys. Try isolated offline previews with `AIDES_DESKTOP` set to an absolute debug executable path.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" preview component views/pages.json normal test/fixtures/preview.json en
+node "$AIDES_COMPONENT_CLI" preview component views/records.json normal test/fixtures/preview.json zh-Hans
+node "$AIDES_COMPONENT_CLI" preview component widgets/recent.json denied - en
+~~~
+
+Repeat for empty, error and denied states. Verify isolated account and Area separation, repeated titles, nested pagination, read-only blocks, property renames, revoked access, conflicts, rate limiting and lost write responses before any release.

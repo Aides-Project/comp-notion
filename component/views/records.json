@@ -1,0 +1,625 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.records.name",
+  "accessibility": "@l10n:view.records.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "allowEdit": false,
+    "mirrorOnly": false,
+    "replacement": "",
+    "newTitle": "",
+    "property": "",
+    "name": "",
+    "type": "",
+    "value": "",
+    "cursor": ""
+  },
+  "dataSources": [
+    {
+      "id": "schema",
+      "operation": "schema",
+      "name": "@l10n:action.schema",
+      "input": {}
+    },
+    {
+      "id": "query",
+      "operation": "query",
+      "name": "@l10n:action.query",
+      "input": {
+        "property": "$state.property",
+        "name": "$state.name",
+        "type": "$state.type",
+        "value": "$state.value",
+        "cursor": "$state.cursor"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "createrecord",
+      "operation": "createrecord",
+      "name": "@l10n:action.createrecord",
+      "input": {
+        "resource": "$data.schema.resource",
+        "version": "$data.schema.version",
+        "title": "$state.newTitle"
+      }
+    },
+    {
+      "id": "editproperty",
+      "operation": "editproperty",
+      "name": "@l10n:action.editproperty",
+      "input": {
+        "resource": "$data.query.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "type": "$row.type",
+        "old": "$row.value",
+        "property": "$row.property",
+        "name": "$row.name",
+        "value": "$state.replacement"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:select.schema"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.path"
+        },
+        {
+          "type": "text",
+          "source": "schema",
+          "fields": [
+            "path"
+          ],
+          "columns": {
+            "path": {
+              "label": "@l10n:field.path"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.version"
+        },
+        {
+          "type": "text",
+          "source": "schema",
+          "fields": [
+            "version"
+          ],
+          "columns": {
+            "version": {
+              "label": "@l10n:field.version",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "source": "schema",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.retryAfter"
+        },
+        {
+          "type": "text",
+          "source": "schema",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:safety"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:new.createrecord",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.path"
+            },
+            {
+              "type": "text",
+              "source": "schema",
+              "fields": [
+                "path"
+              ],
+              "columns": {
+                "path": {
+                  "label": "@l10n:field.path"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.version"
+            },
+            {
+              "type": "text",
+              "source": "schema",
+              "fields": [
+                "version"
+              ],
+              "columns": {
+                "version": {
+                  "label": "@l10n:field.version",
+                  "format": "dateTime",
+                  "timeZone": "local"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "id": "newTitle",
+          "title": "@l10n:field.title",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "createrecord",
+          "title": "@l10n:action.createrecord"
+        },
+        {
+          "type": "result",
+          "action": "createrecord",
+          "itemsKey": "summary",
+          "title": "@l10n:receipt",
+          "fields": [
+            "status",
+            "path",
+            "asOf"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "path": {
+              "label": "@l10n:field.path"
+            },
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "createrecord",
+          "itemsKey": "items",
+          "fields": [
+            "id",
+            "title",
+            "value",
+            "version"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:field.id"
+            },
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "value": {
+              "label": "@l10n:field.value"
+            },
+            "version": {
+              "label": "@l10n:field.version",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "createrecord",
+      "itemsKey": "summary",
+      "title": "@l10n:receipt",
+      "fields": [
+        "status",
+        "path",
+        "asOf"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "path": {
+          "label": "@l10n:field.path"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "createrecord",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title",
+        "value",
+        "version"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        },
+        "version": {
+          "label": "@l10n:field.version",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "editproperty",
+      "itemsKey": "summary",
+      "title": "@l10n:receipt",
+      "fields": [
+        "status",
+        "path",
+        "asOf"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "path": {
+          "label": "@l10n:field.path"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "editproperty",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title",
+        "value",
+        "version"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        },
+        "version": {
+          "label": "@l10n:field.version",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "title": "@l10n:action.schema",
+      "source": "schema",
+      "fields": [
+        "title",
+        "type",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "type": {
+          "label": "@l10n:field.type"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        }
+      }
+    },
+    {
+      "type": "group",
+      "title": "@l10n:filter",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:filter.tip"
+        },
+        {
+          "type": "picker",
+          "id": "property",
+          "title": "@l10n:pick",
+          "source": "schema",
+          "fields": [
+            "id",
+            "title"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "name",
+          "title": "@l10n:field.name"
+        },
+        {
+          "type": "picker",
+          "id": "type",
+          "title": "@l10n:field.type",
+          "options": [
+            "title",
+            "rich_text",
+            "checkbox"
+          ],
+          "optionLabels": [
+            "@l10n:field.title",
+            "@l10n:rich",
+            "@l10n:checkbox"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:cursor.tip"
+        },
+        {
+          "type": "input",
+          "id": "cursor",
+          "title": "@l10n:cursor"
+        },
+        {
+          "type": "search",
+          "id": "value",
+          "title": "@l10n:value"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "source": "query",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "source": "query",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.retryAfter"
+        },
+        {
+          "type": "text",
+          "source": "query",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.next"
+        },
+        {
+          "type": "text",
+          "source": "query",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:field.next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    },
+    {
+      "type": "table",
+      "source": "query",
+      "title": "@l10n:action.query",
+      "fields": [
+        "title",
+        "name",
+        "value",
+        "version",
+        "id",
+        "property",
+        "type",
+        "editable"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        },
+        "version": {
+          "label": "@l10n:field.version",
+          "detail": true,
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "id": {
+          "label": "@l10n:field.id",
+          "detail": true
+        },
+        "property": {
+          "label": "@l10n:field.property",
+          "detail": true
+        },
+        "type": {
+          "label": "@l10n:field.type",
+          "detail": true
+        },
+        "editable": {
+          "label": "@l10n:field.editable",
+          "detail": true
+        }
+      },
+      "reference": [
+        "title",
+        "name",
+        "value",
+        "version"
+      ],
+      "children": [
+        {
+          "type": "toggle",
+          "id": "allowEdit",
+          "title": "@l10n:editable",
+          "initialField": "editable",
+          "visibleWhen": "mirrorOnly"
+        },
+        {
+          "type": "stack",
+          "visibleWhen": "allowEdit",
+          "children": [
+            {
+              "type": "multiline",
+              "id": "replacement",
+              "title": "@l10n:replace.editproperty",
+              "initialField": "value",
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "editproperty",
+              "title": "@l10n:action.editproperty"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

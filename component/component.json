@@ -26,5 +26,55 @@
       "name": "Notion",
       "entry": "connector/notion.json"
     }
+  ],
+  "skills": [
+    {
+      "id": "notion",
+      "name": "Work with Notion",
+      "entry": "skills/notion/SKILL.md",
+      "requires": [
+        "connector:notion"
+      ],
+      "aliases": [
+        "查找 Notion 页面内容",
+        "查找数据库待办",
+        "追加 Notion 待办",
+        "新建 Notion 页面",
+        "修改指定内容块",
+        "编辑 Notion 记录"
+      ],
+      "examples": [
+        "Find unfinished items in my selected Notion source.",
+        "在选定的 Notion 页面追加一个待办。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "pages",
+      "name": "Notion page",
+      "entry": "views/pages.json",
+      "requires": [
+        "connector:notion"
+      ]
+    },
+    {
+      "id": "records",
+      "name": "Notion data source",
+      "entry": "views/records.json",
+      "requires": [
+        "connector:notion"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "recent",
+      "name": "Recent Notion edits",
+      "entry": "widgets/recent.json",
+      "requires": [
+        "connector:notion"
+      ]
+    }
   ]
 }

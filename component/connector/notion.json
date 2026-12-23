@@ -97,6 +97,34 @@
                 },
                 "editable": {
                   "type": "boolean"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "verified"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "required": [
@@ -285,6 +313,34 @@
                 },
                 "editable": {
                   "type": "boolean"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "verified"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "required": [
@@ -479,6 +535,34 @@
                   "type": "boolean"
                 },
                 "depth": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "verified"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "retryAfter": {
                   "type": "integer",
                   "minimum": 0
                 }
@@ -700,6 +784,34 @@
                 },
                 "name": {
                   "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "verified"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "required": [
