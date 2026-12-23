@@ -20,6 +20,6 @@
 
 ## Notion
 
-Keep the service profile, API version, workspace verification and resource selectors in sync with the reviewed host. No secret, URL override, workspace-wide search or implicit descendant access belongs in the package. Test repeated titles, revoked shares and stale edits with synthetic resources. Keep workflow pins unchanged until reviewed upstream tools are available.
+Keep the service profile, API version, workspace verification and resource selectors in sync with the reviewed host. No secret, URL override, workspace-wide search or implicit descendant access belongs in the package. Test repeated titles, revoked shares and stale edits with synthetic resources. Keep both workflows pinned to the same reviewed upstream revision.
 
 The v4 renderer reads scalar text from top-level fields first. Its validator also looks for source fields in the item schema. Keep the optional status columns synchronized with the top-level metadata. For table rows, the hidden allowEdit toggle mirrors the host's editable flag through initialField. It is never a grant or an action parameter. Revalidate permissions and the actual row in the host. Keep resource, ID, version, old value and field identity tied to the loaded data, even while the user changes the search form.
