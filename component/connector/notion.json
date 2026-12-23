@@ -387,6 +387,424 @@
           "id": "notion"
         }
       }
+    },
+    {
+      "id": "blocks",
+      "name": "Find blocks on this Notion page",
+      "aliases": [
+        "搜索 Notion 嵌套内容块"
+      ],
+      "description": "Read the selected page tree and optionally match search text. Respect partial results, read-only blocks and page boundaries.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "search": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "verified"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "depth": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "version",
+                "detail",
+                "value",
+                "editable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "verified"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "resource",
+                "source",
+                "asOf",
+                "path",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "asOf",
+          "path",
+          "version",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "notion",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "notion"
+        }
+      }
+    },
+    {
+      "id": "query",
+      "name": "Query recent Notion records",
+      "aliases": [
+        "筛选 Notion 近期记录"
+      ],
+      "description": "Newest edits first. Use the property ID, name and type from schema together, or omit all for titles. Optional value filters text or exact true/false. Continue with next as cursor.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "property": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "",
+              "title",
+              "rich_text",
+              "checkbox"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "verified"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "property": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "version",
+                "detail",
+                "value",
+                "editable",
+                "property",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "verified"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "resource",
+                "source",
+                "asOf",
+                "path",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "asOf",
+          "path",
+          "version",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "notion",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "notion"
+        }
+      }
     }
   ]
 }

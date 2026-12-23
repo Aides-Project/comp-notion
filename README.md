@@ -28,3 +28,9 @@ node "$AIDES_COMPONENT_CLI" verify dist/notion-1.0.0.zip dist/notion-1.0.0.zip.s
 ~~~
 
 Test the verified archive with a compatible isolated host. Keep a working installation on upgrade failure. Production installations require the signed official catalog. Publishing needs separate approval.
+
+## Find content
+
+- Use `blocks` to read nested blocks in page order. Supply optional search text to match plain text within the selected page. Child pages, databases and synced content are excluded. Unknown blocks stay read-only. An incomplete traversal can miss matches.
+- Use `query` to read up to 20 [recent records](https://developers.notion.com/reference/query-a-data-source) per request. Start with titles. To inspect a specific field, copy the property ID, name and type together from `schema`. Filter text by a substring or checkboxes by the strings `true` and `false`. To continue, keep the same criteria and pass the returned next cursor. Clear it after a filter change or expiration.
+- Only `empty` indicates no matching rows. For `partial`, report gaps. For `restricted`, check access. For `unavailable`, check connectivity. For `rateLimited`, wait at least the reported [retry interval](https://developers.notion.com/reference/request-limits). Treat results as a snapshot at the reported time.

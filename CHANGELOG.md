@@ -3,3 +3,4 @@
 ## 1.0.0
 
 - Add a Notion connection for inspecting a selected page or data source in one workspace.
+- Add scoped block search and paginated data source queries, including checkbox filters and partial-read status.

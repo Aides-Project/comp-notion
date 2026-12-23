@@ -274,5 +274,461 @@
       ]
     },
     "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "blocks",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "search": "review"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "title": "Quarterly review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "paragraph",
+          "editable": true,
+          "value": "Quarterly review",
+          "detail": "",
+          "depth": 2
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "blocks",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "title": "Quarterly review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "paragraph",
+          "editable": true,
+          "value": "Quarterly review",
+          "detail": "",
+          "depth": 2
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Notion",
+          "resource": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+          "asOf": "2026-01-03T01:02:03.000Z",
+          "path": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+          "version": "2026-01-03T01:02:03.000Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "blocks",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "partial",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "title": "Quarterly review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "unsupported",
+          "editable": false,
+          "value": "Quarterly review",
+          "detail": "",
+          "depth": 2
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "blocks",
+    "caller": "view",
+    "input": {
+      "search": "",
+      "page_id": "00000000-0000-4000-8000-000000000002"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "blocks",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "blocks",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "title": "Quarterly review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "paragraph",
+          "editable": true,
+          "value": "Quarterly review",
+          "detail": "",
+          "depth": 2,
+          "parent": "00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "blocks",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/page/00000000-0000-4000-8000-000000000002",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "title": "Quarterly review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "paragraph",
+          "editable": true,
+          "value": "Quarterly review",
+          "detail": "",
+          "depth": -1
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "Done",
+      "type": "checkbox",
+      "value": "false"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "title": "Sprint review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "checkbox",
+          "editable": true,
+          "value": "false",
+          "detail": "",
+          "property": "C1",
+          "name": "Done"
+        }
+      ],
+      "next": "synthetic-cursor"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "Done",
+      "type": "checkbox",
+      "value": "false",
+      "cursor": "synthetic-cursor"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "title": "Sprint review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "checkbox",
+          "editable": true,
+          "value": "false",
+          "detail": "",
+          "property": "C1",
+          "name": "Done"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "title": "Sprint review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "title",
+          "editable": false,
+          "value": "Sprint review",
+          "detail": "",
+          "property": "title",
+          "name": "Name"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {
+      "property": "",
+      "name": "",
+      "type": "",
+      "value": "",
+      "cursor": ""
+    },
+    "output": {
+      "status": "ok",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "title": "Sprint review",
+          "version": "2026-01-03T01:02:03.000Z",
+          "type": "checkbox",
+          "editable": true,
+          "value": "false",
+          "detail": "",
+          "property": "C1",
+          "name": "Done"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "empty",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "restricted",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "unavailable",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "rateLimited",
+      "source": "Notion",
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "asOf": "2026-01-03T01:02:03.000Z",
+      "path": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "version": "2026-01-03T01:02:03.000Z",
+      "items": [],
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "Done",
+      "type": "formula",
+      "value": "false"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "Done",
+      "type": "checkbox",
+      "value": "false",
+      "cursor": 4
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "Done",
+      "type": "checkbox",
+      "value": "false",
+      "filter": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "Done",
+      "type": "checkbox",
+      "value": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "type": "checkbox",
+      "value": "false"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "automation",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "Done",
+      "type": "checkbox",
+      "value": "false"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "notion",
+    "operation": "query",
+    "caller": "script",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/source/00000000-0000-4000-8000-000000000003/00000000-0000-4000-8000-000000000004",
+      "property": "C1",
+      "name": "Done",
+      "type": "checkbox",
+      "value": "false"
+    },
+    "expect": "deny"
   }
 ]
