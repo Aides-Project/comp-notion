@@ -29,3 +29,34 @@ test('Page and source inspection use resource selectors only', () => {
     assert.deepEqual(op.output.required, ['status','resource','source','asOf','path','version','items'])
   }
 })
+
+test('Page grants and source grants have distinct selector shapes and receipt states', () => {
+  const uuid = '00000000-0000-4000-8000-000000000001'
+  const page = [uuid,'page',uuid].join('/')
+  const source = [uuid,'source',uuid,uuid].join('/')
+  const targets = {
+    page, blocks:page, createpage:page, append:page, editblock:page,
+    schema:source, query:source, createrecord:source, editproperty:source
+  }
+  for (const op of connector.operations) {
+    const size = targets[op.id].length
+    const read = op.execution.action === 'read'
+    const out = op.output.properties
+    const summary = out.summary.items.properties
+    for (const fields of [op.input.properties, out, summary]) {
+      assert.deepEqual(fields.resource, {type:'string', format:'resource', minLength:size, maxLength:size})
+    }
+    assert.deepEqual(out.status, summary.status)
+    if (read) {
+      assert.ok(out.status.enum.includes('restricted'))
+      assert.ok(!out.status.enum.includes('verified'))
+      assert.ok(!op.input.required.includes('resource'))
+    } else {
+      assert.deepEqual(out.status.enum, ['verified'])
+      assert.equal(out.items.minItems, 1)
+      assert.equal(out.items.maxItems, 1)
+      assert.equal(out.version.minLength, 1)
+      assert.equal(summary.version.minLength, 1)
+    }
+  }
+})

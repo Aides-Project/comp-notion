@@ -24,8 +24,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           }
         },
@@ -43,14 +43,13 @@
               "partial",
               "restricted",
               "rateLimited",
-              "unavailable",
-              "verified"
+              "unavailable"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "source": {
@@ -152,14 +151,13 @@
                     "partial",
                     "restricted",
                     "rateLimited",
-                    "unavailable",
-                    "verified"
+                    "unavailable"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 78,
+                  "maxLength": 78,
                   "format": "resource"
                 },
                 "source": {
@@ -240,8 +238,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 117,
+            "maxLength": 117,
             "format": "resource"
           }
         },
@@ -259,14 +257,13 @@
               "partial",
               "restricted",
               "rateLimited",
-              "unavailable",
-              "verified"
+              "unavailable"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 117,
+            "maxLength": 117,
             "format": "resource"
           },
           "source": {
@@ -368,14 +365,13 @@
                     "partial",
                     "restricted",
                     "rateLimited",
-                    "unavailable",
-                    "verified"
+                    "unavailable"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 117,
+                  "maxLength": 117,
                   "format": "resource"
                 },
                 "source": {
@@ -456,8 +452,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "search": {
@@ -479,14 +475,13 @@
               "partial",
               "restricted",
               "rateLimited",
-              "unavailable",
-              "verified"
+              "unavailable"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "source": {
@@ -592,14 +587,13 @@
                     "partial",
                     "restricted",
                     "rateLimited",
-                    "unavailable",
-                    "verified"
+                    "unavailable"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 78,
+                  "maxLength": 78,
                   "format": "resource"
                 },
                 "source": {
@@ -680,8 +674,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 117,
+            "maxLength": 117,
             "format": "resource"
           },
           "property": {
@@ -724,14 +718,13 @@
               "partial",
               "restricted",
               "rateLimited",
-              "unavailable",
-              "verified"
+              "unavailable"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 117,
+            "maxLength": 117,
             "format": "resource"
           },
           "source": {
@@ -841,14 +834,13 @@
                     "partial",
                     "restricted",
                     "rateLimited",
-                    "unavailable",
-                    "verified"
+                    "unavailable"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 117,
+                  "maxLength": 117,
                   "format": "resource"
                 },
                 "source": {
@@ -930,8 +922,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "version": {
@@ -958,19 +950,13 @@
           "status": {
             "type": "string",
             "enum": [
-              "ok",
-              "empty",
-              "partial",
-              "restricted",
-              "rateLimited",
-              "unavailable",
               "verified"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "source": {
@@ -983,7 +969,8 @@
             "type": "string"
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "next": {
             "type": "string"
@@ -1029,7 +1016,9 @@
                 "editable"
               ],
               "additionalProperties": false
-            }
+            },
+            "maxItems": 1,
+            "minItems": 1
           },
           "summary": {
             "type": "array",
@@ -1039,19 +1028,13 @@
                 "status": {
                   "type": "string",
                   "enum": [
-                    "ok",
-                    "empty",
-                    "partial",
-                    "restricted",
-                    "rateLimited",
-                    "unavailable",
                     "verified"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 78,
+                  "maxLength": 78,
                   "format": "resource"
                 },
                 "source": {
@@ -1064,7 +1047,8 @@
                   "type": "string"
                 },
                 "version": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "next": {
                   "type": "string"
@@ -1132,8 +1116,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 117,
+            "maxLength": 117,
             "format": "resource"
           },
           "version": {
@@ -1160,19 +1144,13 @@
           "status": {
             "type": "string",
             "enum": [
-              "ok",
-              "empty",
-              "partial",
-              "restricted",
-              "rateLimited",
-              "unavailable",
               "verified"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 117,
+            "maxLength": 117,
             "format": "resource"
           },
           "source": {
@@ -1185,7 +1163,8 @@
             "type": "string"
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "next": {
             "type": "string"
@@ -1231,7 +1210,9 @@
                 "editable"
               ],
               "additionalProperties": false
-            }
+            },
+            "maxItems": 1,
+            "minItems": 1
           },
           "summary": {
             "type": "array",
@@ -1241,19 +1222,13 @@
                 "status": {
                   "type": "string",
                   "enum": [
-                    "ok",
-                    "empty",
-                    "partial",
-                    "restricted",
-                    "rateLimited",
-                    "unavailable",
                     "verified"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 117,
+                  "maxLength": 117,
                   "format": "resource"
                 },
                 "source": {
@@ -1266,7 +1241,8 @@
                   "type": "string"
                 },
                 "version": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "next": {
                   "type": "string"
@@ -1334,8 +1310,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "version": {
@@ -1370,19 +1346,13 @@
           "status": {
             "type": "string",
             "enum": [
-              "ok",
-              "empty",
-              "partial",
-              "restricted",
-              "rateLimited",
-              "unavailable",
               "verified"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "source": {
@@ -1395,7 +1365,8 @@
             "type": "string"
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "next": {
             "type": "string"
@@ -1441,7 +1412,9 @@
                 "editable"
               ],
               "additionalProperties": false
-            }
+            },
+            "maxItems": 1,
+            "minItems": 1
           },
           "summary": {
             "type": "array",
@@ -1451,19 +1424,13 @@
                 "status": {
                   "type": "string",
                   "enum": [
-                    "ok",
-                    "empty",
-                    "partial",
-                    "restricted",
-                    "rateLimited",
-                    "unavailable",
                     "verified"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 78,
+                  "maxLength": 78,
                   "format": "resource"
                 },
                 "source": {
@@ -1476,7 +1443,8 @@
                   "type": "string"
                 },
                 "version": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "next": {
                   "type": "string"
@@ -1544,8 +1512,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "id": {
@@ -1592,19 +1560,13 @@
           "status": {
             "type": "string",
             "enum": [
-              "ok",
-              "empty",
-              "partial",
-              "restricted",
-              "rateLimited",
-              "unavailable",
               "verified"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 78,
+            "maxLength": 78,
             "format": "resource"
           },
           "source": {
@@ -1617,7 +1579,8 @@
             "type": "string"
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "next": {
             "type": "string"
@@ -1663,7 +1626,9 @@
                 "editable"
               ],
               "additionalProperties": false
-            }
+            },
+            "maxItems": 1,
+            "minItems": 1
           },
           "summary": {
             "type": "array",
@@ -1673,19 +1638,13 @@
                 "status": {
                   "type": "string",
                   "enum": [
-                    "ok",
-                    "empty",
-                    "partial",
-                    "restricted",
-                    "rateLimited",
-                    "unavailable",
                     "verified"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 78,
+                  "maxLength": 78,
                   "format": "resource"
                 },
                 "source": {
@@ -1698,7 +1657,8 @@
                   "type": "string"
                 },
                 "version": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "next": {
                   "type": "string"
@@ -1766,8 +1726,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 117,
+            "maxLength": 117,
             "format": "resource"
           },
           "id": {
@@ -1827,19 +1787,13 @@
           "status": {
             "type": "string",
             "enum": [
-              "ok",
-              "empty",
-              "partial",
-              "restricted",
-              "rateLimited",
-              "unavailable",
               "verified"
             ]
           },
           "resource": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 512,
+            "minLength": 117,
+            "maxLength": 117,
             "format": "resource"
           },
           "source": {
@@ -1852,7 +1806,8 @@
             "type": "string"
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "next": {
             "type": "string"
@@ -1898,7 +1853,9 @@
                 "editable"
               ],
               "additionalProperties": false
-            }
+            },
+            "maxItems": 1,
+            "minItems": 1
           },
           "summary": {
             "type": "array",
@@ -1908,19 +1865,13 @@
                 "status": {
                   "type": "string",
                   "enum": [
-                    "ok",
-                    "empty",
-                    "partial",
-                    "restricted",
-                    "rateLimited",
-                    "unavailable",
                     "verified"
                   ]
                 },
                 "resource": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 512,
+                  "minLength": 117,
+                  "maxLength": 117,
                   "format": "resource"
                 },
                 "source": {
@@ -1933,7 +1884,8 @@
                   "type": "string"
                 },
                 "version": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "next": {
                   "type": "string"
