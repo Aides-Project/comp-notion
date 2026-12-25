@@ -43,7 +43,10 @@ test('Page grants and source grants have distinct selector shapes and receipt st
     const read = op.execution.action === 'read'
     const out = op.output.properties
     const summary = out.summary.items.properties
-    for (const fields of [op.input.properties, out, summary]) {
+    // The host rejects an out-of-grant selector as a permission failure before any API request.
+    // Keep input references opaque so the schema does not replace that denial with a format error.
+    assert.deepEqual(op.input.properties.resource, {type:'string', format:'resource', minLength:1, maxLength:512})
+    for (const fields of [out, summary]) {
       assert.deepEqual(fields.resource, {type:'string', format:'resource', minLength:size, maxLength:size})
     }
     assert.deepEqual(out.status, summary.status)

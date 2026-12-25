@@ -24,8 +24,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 78,
-            "maxLength": 78,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           }
         },
@@ -238,8 +238,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 117,
-            "maxLength": 117,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           }
         },
@@ -452,8 +452,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 78,
-            "maxLength": 78,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           },
           "search": {
@@ -674,8 +674,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 117,
-            "maxLength": 117,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           },
           "property": {
@@ -922,8 +922,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 78,
-            "maxLength": 78,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           },
           "version": {
@@ -1116,8 +1116,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 117,
-            "maxLength": 117,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           },
           "version": {
@@ -1310,8 +1310,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 78,
-            "maxLength": 78,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           },
           "version": {
@@ -1512,8 +1512,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 78,
-            "maxLength": 78,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           },
           "id": {
@@ -1726,8 +1726,8 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 117,
-            "maxLength": 117,
+            "minLength": 1,
+            "maxLength": 512,
             "format": "resource"
           },
           "id": {
