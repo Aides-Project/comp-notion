@@ -10,10 +10,10 @@
   "ui.no_results": "No matching rows",
   "ui.copy": "Copy",
   "empty": "No rows to show. Check the response status and selected resource.",
-  "error": "Check the connection, resource and permissions. Reload on conflict. Reconcile an unknown change before continuing.",
+  "error": "Check the internal connection in Accounts, its Notion content access and this Area’s grant. Reload on conflict. Check Notion and the receipt before retrying an uncertain change.",
   "binding": "Connection",
-  "states": "Only “empty” means no matches. “partial” means incomplete. For “rateLimited”, wait before refreshing. For “restricted” or “unavailable”, check sharing or connectivity.",
-  "safety": "Check the ID, last edit and proposed change. Writes are not atomic. Reload on conflict. If the outcome is unknown, check Notion and the receipt before continuing.",
+  "states": "empty means no matches. partial means incomplete results. For restricted, check the shared item and Read content. For unavailable, check the service and network. For rateLimited, wait for the retry interval.",
+  "safety": "Creating or appending needs Insert content. Editing needs Update content. Check the ID, last edit and change. Writes are not atomic. Reload on conflict. Check Notion and the receipt if the outcome is unknown.",
   "receipt": "Change receipt",
   "editable": "Can edit this row",
   "field.id": "ID",
@@ -40,7 +40,7 @@
   "action.append": "Review new block",
   "action.editblock": "Review block edit",
   "action.editproperty": "Review property edit",
-  "select.page": "Bind one page. Child pages and synced blocks are excluded. To clear a search, erase the text and use Reload at the top.",
+  "select.page": "Share just this page with the internal connection. Notion also shares child pages, but this Area binding excludes them and synced blocks. Clear the search and reload to see all results.",
   "new.createpage": "New child page",
   "new.append": "Append one block",
   "paragraph": "Paragraph",
@@ -48,7 +48,7 @@
   "content": "Block text",
   "search": "Find plain text in this page",
   "replace.editblock": "New plain text",
-  "select.schema": "Bind one database and data source. Refresh after a rename or an expired selection.",
+  "select.schema": "Share the database with the internal connection. Bind one data source here. Refresh after a rename or an expired selection.",
   "new.createrecord": "New data source record",
   "filter": "Filter records",
   "filter.tip": "For titles, leave all three property controls blank. Otherwise select a property, enter its exact name and choose its type. Use true or false for a checkbox.",
@@ -59,5 +59,5 @@
   "cursor": "Page cursor",
   "value": "Contains text or equals checkbox value",
   "replace.editproperty": "New value · use true or false for a checkbox",
-  "recent.tip": "Up to 20 recent edits. Refresh to check for changes."
+  "recent.tip": "Up to 20 edits from one shared data source. Grant only Query records for this widget. Refresh to check for changes."
 }

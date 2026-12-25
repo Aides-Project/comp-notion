@@ -4,12 +4,13 @@ Inspect a shared page or data source from the selected workspace. Requires Aides
 
 ## Connect one resource
 
-1. Use your own [Notion internal connection](https://developers.notion.com/guides/authorization/overview). Grant read access and share only the desired page or database in Notion. Register the token in the host account settings. Never paste it in Chat, package configuration or a page. There is no hosted OAuth exchange in this component.
-2. In the intended Area, select that connection and workspace ID as the account subject. Use the fixed origin `https://api.notion.com`, the `content.read` scope and only the required operations. The handler checks the connected workspace and pins Notion-Version `2025-09-03`.
-3. Bind a single target with canonical lowercase, hyphenated UUIDs. Use `W/page/P` for workspace W and page P, or `W/source/D/S` for workspace W, database D and [data source](https://developers.notion.com/guides/get-started/upgrade-guide-2025-09-03) S. Replace each letter with its ID. Select distinct bindings for other resources, accounts or Areas.
-4. Inspect the page with `page` or supported fields with `schema`. Confirm the returned path and IDs before using the results. A title alone cannot identify the target. For multiple authorized resources in Chat always select one explicitly.
+1. Ask a Notion workspace owner to create an [internal connection](https://developers.notion.com/guides/connections-and-tokens/internal-connections) in the [developer portal](https://app.notion.com/developers/connections). Start with **Read content** only. This workflow uses a workspace-owned bot. Personal access tokens inherit a person's access and are unsupported. There is no OAuth exchange.
+2. In **Content access**, explicitly share one page or database with this connection. Check its children first. Notion gives the connection access to descendants too. Prefer an isolated page over a broadly shared parent. Aides separately limits what each Area can use.
+3. In **Settings → Accounts**, enter the Notion workspace ID and use the secure internal connection token field. Never put credentials in Chat, a page or package settings. The host uses `https://api.notion.com` and Notion-Version `2025-09-03`. Use **Test connection** on a host that verifies workspace ownership via [the bot identity](https://developers.notion.com/reference/user). A successful identity check does not prove page access or permission to write.
+4. In the intended Area, select the connection and enter the same workspace ID. Choose a single page ID or a database ID and [data source ID](https://developers.notion.com/guides/get-started/upgrade-guide-2025-09-03). Use lowercase UUIDs with hyphens. Check the resulting selector, `W/page/P` or `W/source/D/S`. Each additional target, account or Area needs its own binding. A title alone cannot identify the target.
+5. Enable only the required operations. Start with `page` or `schema` and verify the returned path and IDs. For `restricted`, check the exact target, sharing, credential and read permission before continuing. Do not grant access to a parent to fix a missing share. In Chat select a target explicitly when several are available.
 
-Revoke the grant in Aides and remove sharing in Notion to end access. Disconnect or rotate credentials in the host. No component dataset or migration is required. Disabling, removing or reverting the package leaves Notion content intact. Previously shared Chat messages and host receipts follow the workspace retention rules.
+Revoke the Area grant and disconnect the account in Aides. Separately remove sharing in Notion, including access inherited from parents. Rotate or revoke the token in Notion to invalidate it there. Review every Area binding before resuming with a replacement. No component dataset or migration is required. Disabling, removing or reverting the package leaves Notion content intact. Previously shared Chat messages and host receipts follow the workspace retention rules.
 
 ## Development
 
@@ -37,7 +38,7 @@ Test the verified archive with a compatible isolated host. Keep a working instal
 
 ## Make a change
 
-Enable only the operations you need. Keep read access for verification. Grant `content.insert` to create a child page, create a source record or [append a block](https://developers.notion.com/reference/patch-block-children). Grant `content.update` for an individual block or property edit. Match these restrictions in the underlying connection. The host limits each change to one destination.
+Match the [Notion capabilities](https://developers.notion.com/reference/capabilities) to the Aides account permissions and Area operations. Keep `content.read` for verification. Grant `content.insert` to create a child page, create a source record or [append a block](https://developers.notion.com/reference/patch-block-children). Grant `content.update` for an individual block or property edit. Appending changes a page, but requires Insert content. Only a `verified` receipt confirms a single change. A successful read never confirms a write.
 
 - For a new child page or record, supply a title and the version from `page` or `schema`. Opening a newly created child needs a separate grant.
 - For an append use the current page version and one paragraph or unchecked to-do. For an edit select an editable row and preserve the observed ID, type, version and old value. Preserve the property ID and name as well for a record. Use plain text of 1–2000 UTF-16 units. No clearing, bulk rewrite or deletion is supported.

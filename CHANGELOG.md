@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Explain workspace-owned internal connections, explicit sharing, inherited access and minimum permissions in Chat and both UI languages.
+- Distinguish page and data source selectors and require a verified single-item receipt for changes.
+
 ## 1.0.0
 
 - Add a Notion connection for inspecting a selected page or data source in one workspace.

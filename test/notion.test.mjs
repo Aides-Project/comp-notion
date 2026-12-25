@@ -112,3 +112,27 @@ test('Archive contains only declared runtime files and a partial third locale fa
     const zip=join(dir,result.filename)
     assert.equal(run('verify',zip,zip+'.sha256').sha256,result.sha256)
 })
+
+test('Setup distinguishes Notion sharing from Area grants and keeps credentials out of Chat', () => {
+  const body = readFileSync(new URL(manifest.skills[0].entry,runtime),'utf8')
+  for (const phrase of ['workspace-owned bot', 'Read content', 'Personal access tokens',
+                        'Never accept them in Chat', 'explicitly share', 'child pages',
+                        'content.insert only for createpage, createrecord or append',
+                        'content.update only for editblock or editproperty']) {
+    assert.ok(body.includes(phrase), phrase)
+  }
+  for (const [page,key,english,chinese] of [
+    [pages,'select.page','child pages','子页面'],
+    [records,'select.schema','Share the database','共享指定数据库'],
+    [recent,'recent.tip','Query records','查询记录']
+  ]) {
+    assert.ok(page.layout.some(node => node.text === '@l10n:'+key))
+    assert.ok(en[key].includes(english) && zh[key].includes(chinese))
+    assert.equal(page.errorState,'@l10n:error')
+    assert.ok(page.layout.some(node => node.text === '@l10n:states'))
+  }
+  assert.match(en.error,/internal connection/)
+  assert.match(zh.error,/内部连接/)
+  assert.match(en.states,/restricted.*Read content/)
+  assert.match(zh.states,/restricted.*读取内容/)
+})

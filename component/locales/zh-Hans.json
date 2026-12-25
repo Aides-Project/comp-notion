@@ -10,10 +10,10 @@
   "ui.no_results": "没有匹配的条目",
   "ui.copy": "复制",
   "empty": "暂无条目，请核对响应状态和所选资源。",
-  "error": "请核对连接、资源和权限。遇到冲突请重新加载。结果未知时，请先核对回执和 Notion 中的实际内容。",
+  "error": "请核对“账户”里的内部连接、Notion 中的共享范围和本领域授权。遇到冲突请重新加载。结果未知时，先核对 Notion 和回执，避免重复提交。",
   "binding": "连接",
-  "states": "empty 表示无匹配，partial 表示结果不完整。rateLimited 时请稍后刷新。遇到 restricted 或 unavailable 时，请检查共享权限或网络。",
-  "safety": "请核对 ID、上次编辑时间和拟议改动。写入期间仍可能发生并发修改。遇到冲突请重新加载，结果未知时先核对 Notion 和回执。",
+  "states": "empty 表示无匹配，partial 表示结果不完整。遇到 restricted 请核对共享对象和读取内容权限，unavailable 请检查服务和网络，rateLimited 请等到重试时间。",
+  "safety": "新建或追加需要插入内容权限，编辑需要更新内容权限。请核对 ID、上次编辑时间和拟议改动。写入期间可能发生并发修改，冲突时请刷新，结果未知时先核对 Notion 和回执。",
   "receipt": "变更回执",
   "editable": "允许编辑此条目",
   "field.id": "ID",
@@ -40,7 +40,7 @@
   "action.append": "核对新增内容块",
   "action.editblock": "核对内容块修改",
   "action.editproperty": "核对属性修改",
-  "select.page": "绑定一个页面，不含子页面和同步块。清空搜索框后，点击顶部刷新按钮可恢复全部结果。",
+  "select.page": "请只向内部连接共享此页。Notion 会同时共享子页面，本领域的这项绑定不含子页面和同步块。清空搜索框后刷新可查看全部结果。",
   "new.createpage": "新建子页面",
   "new.append": "追加内容块",
   "paragraph": "段落",
@@ -48,7 +48,7 @@
   "content": "内容块文本",
   "search": "在此页面搜索纯文本",
   "replace.editblock": "新的纯文本",
-  "select.schema": "绑定一个数据库及其指定数据源。属性改名或选择过期后请刷新。",
+  "select.schema": "请向内部连接共享指定数据库，并在本领域绑定其中一个数据源。属性改名或选择过期后请刷新。",
   "new.createrecord": "新建数据记录",
   "filter": "筛选记录",
   "filter.tip": "按标题搜索时，请将三个属性选项全部留空。按其他字段筛选时，请选择属性，输入准确的属性名并选择类型。复选框值为 true 或 false。",
@@ -59,5 +59,5 @@
   "cursor": "分页游标",
   "value": "包含的文本或复选框的值",
   "replace.editproperty": "新值 · 复选框请输入 true 或 false",
-  "recent.tip": "最多显示 20 条近期记录。刷新以查看最新修改。"
+  "recent.tip": "最多显示一个共享数据源的 20 条近期修改。小组件只需授权“查询记录”。刷新以查看最新修改。"
 }
