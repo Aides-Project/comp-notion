@@ -55,7 +55,7 @@ To end access, revoke the Area grant and disconnect the account in Aides. Separa
 
 ## Development
 
-Use Node.js 24.12 or later with synthetic connections and a disposable debug workspace. Point `AIDES_COMPONENT_CLI` at a reviewed components checkout with Chat summary support. The current published workflow pin predates this feature. Update the workflow pins together after upstream review and publication, before releasing this version. After that update, you can use the pinned checkout in `.aides-tools` as the default.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Use synthetic connections and a disposable debug workspace.
 
 ~~~sh
 export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:-$PWD/.aides-tools/cli/index.mts}"
