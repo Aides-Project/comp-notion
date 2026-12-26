@@ -2,7 +2,19 @@
   "presentationVersion": 4,
   "title": "@l10n:view.pages.name",
   "accessibility": "@l10n:view.pages.name",
-  "emptyState": "@l10n:empty",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "notion",
+      "operation": "page",
+      "layout": "text",
+      "fields": [
+        "items.title",
+        "items.version"
+      ]
+    }
+  ],
+  "emptyState": "@l10n:empty.pages",
   "errorState": "@l10n:error",
   "state": {
     "allowEdit": false,

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.1.0
+
+### Added
+
+- Show read-only Chat summaries of a shared Notion page or one page of query results, including the selected property and last edit. The host flags incomplete results and access restrictions.
+
+### Changed
+
+- Require Aides 0.8.3 or later for Chat summaries. The existing connector grants and single-item edit review still apply.
+
 ### Improved
 
 - Explain workspace-owned internal connections, explicit sharing, inherited access and minimum permissions in Chat and both UI languages.

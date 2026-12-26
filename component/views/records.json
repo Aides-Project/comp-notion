@@ -2,7 +2,21 @@
   "presentationVersion": 4,
   "title": "@l10n:view.records.name",
   "accessibility": "@l10n:view.records.name",
-  "emptyState": "@l10n:empty",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "notion",
+      "operation": "query",
+      "layout": "table",
+      "fields": [
+        "items.title",
+        "items.name",
+        "items.value",
+        "items.version"
+      ]
+    }
+  ],
+  "emptyState": "@l10n:empty.records",
   "errorState": "@l10n:error",
   "state": {
     "allowEdit": false,

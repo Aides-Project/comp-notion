@@ -19,7 +19,13 @@ Use the exact approved resource for the entire task. If only one is bound, the f
 
 - Page. Check page for the selected title, path, ID and version. Use blocks to read its bounded tree. Set search to a substring for a targeted search. Keep the order and depth, distinguish checked and unchecked items, and leave unknown and read-only blocks intact. If multiple matches remain, ask the user to select by ID and context.
 - Data source. Inspect schema. Use query without field parameters for recent titles. To project or filter a property, pass its id as property, title as name and type unchanged. Use value for a substring or the exact checkbox strings true or false. For example, to find unfinished work, ask which checkbox represents completion and filter it by false. To request more, pass next as cursor with the same filter and binding. A cursor is temporary. Stop when enough results are available or the host reports a limit. Start a new read on expiration.
-- Cite the selected path and IDs, source, asOf and relevant version. Quote only necessary content. Only empty means no match. Describe partial coverage. On rateLimited wait for retryAfter. On restricted or revoked access stop and ask the user to check sharing and the grant. On unavailable or offline stop and report the gap. Never substitute another account or use a stale answer as live data.
+- Cite the source, asOf and relevant version. Reserve the exact selected path and IDs for a separate target review. Quote only necessary content. Only empty means no match. Describe partial coverage. On rateLimited wait for retryAfter. On restricted or revoked access stop and ask the user to check sharing and the grant. On unavailable or offline stop and report the gap. Never substitute another account or use a stale answer as live data.
+
+## Read-only Chat summaries
+
+Use only this turn’s approved page or query result. The host can show a page title and last edit or a table of record titles, selected property names, values and last edits. Never reproduce a card by supplying your own data. Keep selectors, cursors and IDs out of the summary. If next is present, explain that more rows are available. Do not fetch more just to display a card. Never treat restricted or partial results as an empty source.
+
+For edits, direct the user to the matching View or follow the separate reviewed request below. If titles repeat, have the user confirm the exact page in the bound View. Never select by title, row order or a card alone. On expiry, revocation or a change of account, binding or device, stop. Request a new authorized read before using any previous result.
 
 ## One change at a time
 

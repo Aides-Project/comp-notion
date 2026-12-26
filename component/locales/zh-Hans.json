@@ -10,6 +10,8 @@
   "ui.no_results": "没有匹配的条目",
   "ui.copy": "复制",
   "empty": "暂无条目，请核对响应状态和所选资源。",
+  "empty.pages": "未返回页面概要。请核对所选 Notion 页面和共享设置。",
+  "empty.records": "本页没有匹配记录。请核对所选 Notion 数据源和筛选条件。",
   "error": "请核对“账户”里的内部连接、Notion 中的共享范围和本领域授权。遇到冲突请重新加载。结果未知时，先核对 Notion 和回执，避免重复提交。",
   "binding": "连接",
   "states": "empty 表示无匹配，partial 表示结果不完整。遇到 restricted 请核对共享对象和读取内容权限，unavailable 请检查服务和网络，rateLimited 请等到重试时间。",

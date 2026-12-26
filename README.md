@@ -6,6 +6,7 @@ Use Notion in Aides to check a shared page or find records in one data source. A
 
 ## Features
 
+- **Chat summaries** show the selected page title and last edit, or a table of matching record titles, selected property names, values and last edits. A partial result can mean more pages are available. Restricted access does not mean the source is empty. These read-only cards expire on the originating device. Open the corresponding View with the same grant to check the exact page and property before reviewing an edit.
 - **Notion page** shows nested blocks. Expand a row to see its full ID and timestamp. Edit the text of a paragraph or to-do when the row contains a single editable text span. Choose **Append one block** or **New child page** to review an addition.
 - **Notion data source** shows available properties. Choose the property, enter its exact name and select the matching type. Search for `false` on a completion checkbox to list unfinished items. Expand a matching record to review a change to that one property. Re-query from the same device after 15 minutes, an account change or a server restart.
 - **Recent Notion edits** shows up to 20 recent records, binding scope, source, status and query time. Refresh manually. Open the data source to continue.
@@ -44,7 +45,7 @@ Ask “Add an unchecked to-do for the design review to this page.” Check the p
 
 ## Requirements
 
-Use Aides 0.8.0 or later with the Notion service handler and host `service` version 1 on both client and server. The host connects to `https://api.notion.com` with Notion-Version `2025-09-03`. This component uses a workspace-owned bot. Personal access tokens and OAuth sign-in are unsupported.
+Version 1.1.0 requires Aides 0.8.3 or later with the Notion service handler and both `service:1` and `chatSummary:1` on the client and server. The host connects to `https://api.notion.com` with Notion-Version `2025-09-03`. This component uses a workspace-owned bot. Personal access tokens and OAuth sign-in are unsupported.
 
 ## Permissions
 
@@ -54,20 +55,19 @@ To end access, revoke the Area grant and disconnect the account in Aides. Separa
 
 ## Development
 
-Use Node.js 24.12 or later with synthetic connections and a disposable debug workspace. From the repository root, check out the revision used by both workflows in a dedicated tools directory. Skip the first two commands if you already have the matching checkout.
+Use Node.js 24.12 or later with synthetic connections and a disposable debug workspace. Point `AIDES_COMPONENT_CLI` at a reviewed components checkout with Chat summary support. The current published workflow pin predates this feature. Update the workflow pins together after upstream review and publication, before releasing this version. After that update, you can use the pinned checkout in `.aides-tools` as the default.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:-$PWD/.aides-tools/cli/index.mts}"
 for check in inspect validate locales test
 do
   node "$AIDES_COMPONENT_CLI" "$check" component || exit 1
 done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts-chat.json
 node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist
-node "$AIDES_COMPONENT_CLI" verify dist/notion-1.0.0.zip dist/notion-1.0.0.zip.sha256
+node "$AIDES_COMPONENT_CLI" verify dist/notion-1.1.0.zip dist/notion-1.1.0.zip.sha256
 ~~~
 
 Test the verified archive with a compatible isolated host. Keep a working installation on upgrade failure. Only files in `component/` belong in the archive. Publishing needs separate approval. Official GitHub Releases document changes only. Aides installs official packages through its signed catalog.

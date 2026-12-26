@@ -10,6 +10,8 @@
   "ui.no_results": "No matching rows",
   "ui.copy": "Copy",
   "empty": "No rows to show. Check the response status and selected resource.",
+  "empty.pages": "No page summary returned. Check the selected Notion page and its sharing settings.",
+  "empty.records": "No matching records on this page of results. Check the selected Notion source and filters.",
   "error": "Check the internal connection in Accounts, its Notion content access and this Area’s grant. Reload on conflict. Check Notion and the receipt before retrying an uncertain change.",
   "binding": "Connection",
   "states": "empty means no matches. partial means incomplete results. For restricted, check the shared item and Read content. For unavailable, check the service and network. For rateLimited, wait for the retry interval.",
