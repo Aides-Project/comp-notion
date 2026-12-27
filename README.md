@@ -45,7 +45,7 @@ Ask “Add an unchecked to-do for the design review to this page.” Check the p
 
 ## Requirements
 
-Version 1.1.0 requires Aides 0.8.3 or later with the Notion service handler and both `service:1` and `chatSummary:1` on the client and server. The host connects to `https://api.notion.com` with Notion-Version `2025-09-03`. This component uses a workspace-owned bot. Personal access tokens and OAuth sign-in are unsupported.
+This development snapshot requires Aides 0.8.6 or later with the Notion service handler and both `service:1` and `chatSummary:1` on the client and server. The host connects to `https://api.notion.com` with Notion-Version `2025-09-03`. This component uses a workspace-owned bot. Personal access tokens and OAuth sign-in are unsupported.
 
 ## Permissions
 

@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {test} from 'node:test'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/notion.json' with {type:'json'}
+import connector from '../component/connectors/notion.json' with {type:'json'}
 import pages from '../component/views/pages.json' with {type:'json'}
 import records from '../component/views/records.json' with {type:'json'}
 import recent from '../component/widgets/recent.json' with {type:'json'}
@@ -101,7 +101,7 @@ test('Archive contains only declared runtime files and a partial third locale fa
     const root=join(dir,'component')
     cpSync(runtime,root,{recursive:true})
     const checked=run('validate',root)
-    assert.deepEqual(checked.files.sort(),['component.json','connector/notion.json','locales/en.json',
+    assert.deepEqual(checked.files.sort(),['component.json','connectors/notion.json','locales/en.json',
       'locales/zh-Hans.json','skills/notion/SKILL.md','views/pages.json','views/records.json','widgets/recent.json'])
     assert.deepEqual(checked.locales.unused,[])
     writeFileSync(join(root,'locales/fr.json'),JSON.stringify({'widget.recent.name':'Modifications récentes'}))

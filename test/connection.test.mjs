@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/notion.json' with {type:'json'}
+import connector from '../component/connectors/notion.json' with {type:'json'}
 
 test('Notion is a scoped host capability with one fixed origin', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors, [{id:'notion', name:'Notion', entry:'connector/notion.json'}])
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.deepEqual(manifest.connectors, [{id:'notion', name:'Notion', entry:'connectors/notion.json'}])
   assert.deepEqual(connector.connections, [{id:'notion', origin:'https://api.notion.com'}])
   assert.deepEqual(connector.resources, [{id:'target', type:'resource'}])
   for (const op of connector.operations) {

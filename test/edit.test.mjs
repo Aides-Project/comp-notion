@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
-import connector from '../component/connector/notion.json' with {type:'json'}
+import connector from '../component/connectors/notion.json' with {type:'json'}
 import cases from './fixtures/contracts.json' with {type:'json'}
 
 const writes = connector.operations.filter(op => !op.effects.includes('read'))

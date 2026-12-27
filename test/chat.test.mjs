@@ -80,6 +80,10 @@ test('The CLI requires Chat support and rejects cross-binding reads and private 
       assert.equal(failure.code, code)
     }
     writeFileSync(path, JSON.stringify(records))
-    writeFileSync(join(root, 'component.json'), JSON.stringify({...manifest, minAidesVersion:'0.8.2'}))
-    assert.equal(inspect(1).code, 'version')
+    for (const minAidesVersion of ['0.8.2','0.8.5']) {
+      writeFileSync(join(root, 'component.json'), JSON.stringify({...manifest, minAidesVersion}))
+      const failure = inspect(1)
+      assert.equal(failure.code, 'version')
+      assert.equal(failure.field, 'component.json#/minAidesVersion')
+    }
 })
