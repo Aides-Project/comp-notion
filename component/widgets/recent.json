@@ -1,5 +1,40 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.recent.sample.brief.title",
+          "value": "@l10n:widget.recent.sample.brief.time"
+        },
+        {
+          "title": "@l10n:widget.recent.sample.interviews.title",
+          "value": "@l10n:widget.recent.sample.interviews.time"
+        },
+        {
+          "title": "@l10n:widget.recent.sample.roadmap.title",
+          "value": "@l10n:widget.recent.sample.roadmap.time"
+        },
+        {
+          "title": "@l10n:widget.recent.sample.checklist.title",
+          "value": "@l10n:widget.recent.sample.checklist.time"
+        }
+      ]
+    }
+  },
   "title": "@l10n:widget.recent.name",
   "accessibility": "@l10n:widget.recent.name",
   "emptyState": "@l10n:empty",

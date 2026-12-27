@@ -61,5 +61,13 @@
   "cursor": "Page cursor",
   "value": "Contains text or equals checkbox value",
   "replace.editproperty": "New value · use true or false for a checkbox",
-  "recent.tip": "Up to 20 edits from one shared data source. Grant only Query records for this widget. Refresh to check for changes."
+  "recent.tip": "Up to 20 edits from one shared data source. Grant only Query records for this widget. Refresh to check for changes.",
+  "widget.recent.sample.brief.title": "Launch brief",
+  "widget.recent.sample.brief.time": "15:40",
+  "widget.recent.sample.interviews.title": "Interview notes",
+  "widget.recent.sample.interviews.time": "13:15",
+  "widget.recent.sample.roadmap.title": "Roadmap",
+  "widget.recent.sample.roadmap.time": "10:30",
+  "widget.recent.sample.checklist.title": "Review checklist",
+  "widget.recent.sample.checklist.time": "09:05"
 }

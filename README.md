@@ -9,10 +9,18 @@ Use Notion in Aides to check a shared page or find records in one data source. A
 - **Chat summaries** show the selected page title and last edit, or a table of matching record titles, selected property names, values and last edits. A partial result can mean more pages are available. Restricted access does not mean the source is empty. These read-only cards expire on the originating device. Open the corresponding View with the same grant to check the exact page and property before reviewing an edit.
 - **Notion page** shows nested blocks. Expand a row to see its full ID and timestamp. Edit the text of a paragraph or to-do when the row contains a single editable text span. Choose **Append one block** or **New child page** to review an addition.
 - **Notion data source** shows available properties. Choose the property, enter its exact name and select the matching type. Search for `false` on a completion checkbox to list unfinished items. Expand a matching record to review a change to that one property. Re-query from the same device after 15 minutes, an account change or a server restart.
-- **Recent Notion edits** shows up to 20 recent records, binding scope, source, status and query time. Refresh manually. Open the data source to continue.
+- **Recent Notion edits** requests up to 20 records from a single bound source. Widget size determines how many recent edits fit. Refresh manually. Open the data source to continue.
 - **Work with Notion** lets you use these operations in Chat. A row reference is a snapshot of selected fields. Review it before sharing. Access to a snapshot gives no permission to fetch or edit the live item.
 
 English is the default. Simplified Chinese is included.
+
+### Preview recent edits
+
+In **Edit widgets**, preview **Recent Notion edits** with fictional record titles and edit times. The preview works offline and never queries Notion. Choose small (1 × 1), medium (2 × 1, default) or large (2 × 2) to see up to 1, 3 or 6 rows. Open the data source for more records. Existing widget sizes stay in place.
+
+### 预览最近更新
+
+在“编辑小组件”中查看“Notion 最近更新”。预览使用虚构的记录标题和编辑时间，离线可用，不会查询 Notion。小号（1 × 1）、中号（2 × 1，默认）和大号（2 × 2）分别最多显示 1、3、6 条记录。打开数据源可查看更多记录。已添加的小组件会保留原尺寸。
 
 ## Getting started
 
@@ -45,7 +53,7 @@ Ask “Add an unchecked to-do for the design review to this page.” Check the p
 
 ## Requirements
 
-This development snapshot requires Aides 0.8.6 or later with the Notion service handler and both `service:1` and `chatSummary:1` on the client and server. The host connects to `https://api.notion.com` with Notion-Version `2025-09-03`. This component uses a workspace-owned bot. Personal access tokens and OAuth sign-in are unsupported.
+This development snapshot requires Aides 0.8.6 or later with the Notion service handler and `service:1`, `chatSummary:1` and `widgetPresentation:1` on the client and server. The host connects to `https://api.notion.com` with Notion-Version `2025-09-03`. This component uses a workspace-owned bot. Personal access tokens and OAuth sign-in are unsupported.
 
 ## Permissions
 
@@ -55,7 +63,7 @@ To end access, revoke the Area grant and disconnect the account in Aides. Separa
 
 ## Development
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Use synthetic connections and a disposable debug workspace.
+Use Node.js 24.12 or later and a component tools checkout that supports `connectors/`, `chatSummary` v1 and `widgetPresentation` v1. The [workflow pin](.github/workflows/check.yml) needs an approved update before release. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Use synthetic connections and a disposable debug workspace.
 
 ~~~sh
 export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:-$PWD/.aides-tools/cli/index.mts}"

@@ -61,5 +61,13 @@
   "cursor": "分页游标",
   "value": "包含的文本或复选框的值",
   "replace.editproperty": "新值 · 复选框请输入 true 或 false",
-  "recent.tip": "最多显示一个共享数据源的 20 条近期修改。小组件只需授权“查询记录”。刷新以查看最新修改。"
+  "recent.tip": "最多显示一个共享数据源的 20 条近期修改。小组件只需授权“查询记录”。刷新以查看最新修改。",
+  "widget.recent.sample.brief.title": "发布计划",
+  "widget.recent.sample.brief.time": "15:40",
+  "widget.recent.sample.interviews.title": "访谈纪要",
+  "widget.recent.sample.interviews.time": "13:15",
+  "widget.recent.sample.roadmap.title": "产品路线图",
+  "widget.recent.sample.roadmap.time": "10:30",
+  "widget.recent.sample.checklist.title": "评审清单",
+  "widget.recent.sample.checklist.time": "09:05"
 }

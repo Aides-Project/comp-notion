@@ -94,6 +94,26 @@ test('Widget requests one bounded source read and discloses its scope and age', 
   for (const key of ['path','status','source','asOf','retryAfter','title','version']) assert.ok(keys.includes(key))
 })
 
+test('Recent edits previews show localized titles and descending edit times in three sizes', () => {
+  assert.equal(recent.size, 'medium')
+  const {version, variants, sample:{rows}} = recent.widgetPresentation
+  assert.equal(version, 1)
+  assert.deepEqual(variants, {small:{maxRows:1}, medium:{maxRows:3}, large:{maxRows:6}})
+  assert.ok(rows.length > variants.medium.maxRows && rows.length <= variants.large.maxRows)
+  for (const locale of [en, zh]) {
+    let previous = '24:00'
+    for (const {title, value} of rows) {
+      assert.match(title, /^@l10n:widget\.recent\.sample\.[a-z]+\.title$/)
+      assert.equal(value, title.replace(/\.title$/, '.time'))
+      assert.ok(locale[title.slice(6)]?.trim())
+      const time = locale[value.slice(6)]
+      assert.match(time, /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/)
+      assert.ok(time < previous)
+      previous = time
+    }
+  }
+})
+
 test('Archive contains only declared runtime files and a partial third locale falls back to English',
   {skip:!cli}, t => {
     const dir=mkdtempSync(join(tmpdir(),'notion-test-'))

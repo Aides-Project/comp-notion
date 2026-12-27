@@ -65,7 +65,7 @@ test('The CLI requires Chat support and rejects cross-binding reads and private 
     }
     const valid = inspect(0)
     assert.deepEqual(valid.chatPages, ['views/pages.json','views/records.json'])
-    assert.deepEqual(valid.hostRequirements, {service:1, chatSummary:1})
+    assert.deepEqual(valid.hostRequirements, {service:1, chatSummary:1, widgetPresentation:1})
     const path = join(root, 'views/records.json')
     for (const [patch, code] of [
       [{fields:['resource']}, 'chat'],

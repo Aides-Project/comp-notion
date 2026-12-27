@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added
+
+- Preview recent Notion edits in three sizes using fictional titles and times. The preview works offline and keeps existing grants unchanged.
+- “Notion 最近更新”支持三种尺寸。离线预览使用虚构的标题和时间，保留原有授权。
+
+### Changed
+
+- Require Aides 0.8.6 or later for the new connector directory and widget previews.
+- 新连接器目录和小组件预览需要 Aides 0.8.6 或更高版本。
+
 ## 1.1.0
 
 ### Added
